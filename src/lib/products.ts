@@ -20,7 +20,7 @@ export const products: Product[] = [
   { id: "crew-onyx", name: "Merino Crewneck", color: "Onyx", price: 165, img: pCrew, category: "Essentials", sizes: ["XS", "S", "M"], added: 6 },
 ];
 
-export function filterProducts(list: Product[], opts: { category?: string; size?: string; sort?: string }) {
+export function filterProducts(list: Product[], opts: { category?: string | undefined; size?: string | undefined; sort?: string | undefined }) {
   let out = list.filter((p) => (!opts.category || p.category === opts.category) && (!opts.size || p.sizes.includes(opts.size)));
   if (opts.sort === "price-asc") out = [...out].sort((a, b) => a.price - b.price);
   else if (opts.sort === "price-desc") out = [...out].sort((a, b) => b.price - a.price);

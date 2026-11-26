@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CATEGORIES, SIZES, filterProducts, products } from "@/lib/products";
 
-type Search = { category?: string; sort?: string; size?: string };
+type Search = { category?: string | undefined; sort?: string | undefined; size?: string | undefined };
 
 export const Route = createFileRoute("/shop")({
   validateSearch: (s: Record<string, unknown>): Search => {
