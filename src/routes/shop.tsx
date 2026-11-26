@@ -78,7 +78,7 @@ function Shop() {
         ) : (
           <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:gap-x-6 lg:grid-cols-4">
             {list.map((p) => (
-              <div key={p.id} className="group animate-rise">
+              <Link key={p.id} to="/products/$id" params={{ id: p.id }} className="group block animate-rise">
                 <div className="relative overflow-hidden bg-stone">
                   <img src={p.img} alt={`${p.name} in ${p.color}`} loading="lazy" className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
                   {p.tag && <span className="absolute left-3 top-3 bg-background px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.2em]">{p.tag}</span>}
@@ -90,7 +90,7 @@ function Shop() {
                   <div><p className="font-medium">{p.name}</p><p className="text-muted-foreground">{p.color}</p></div>
                   <p>${p.price}</p>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         )}

@@ -4,7 +4,7 @@ import pOver from "@/assets/p-overshirt.jpg";
 import pJog from "@/assets/p-jogger.jpg";
 
 export type Category = "Essentials" | "Outerwear" | "Performance";
-export type Product = { id: string; name: string; color: string; price: number; img: string; category: Category; sizes: string[]; tag?: string; added: number };
+export type Product = { id: string; name: string; color: string; price: number; img: string; category: Category; sizes: string[]; tag?: string; added: number; description?: string };
 
 export const SIZES = ["XS", "S", "M", "L", "XL"];
 export const CATEGORIES: Category[] = ["Essentials", "Outerwear", "Performance"];
@@ -26,4 +26,27 @@ export function filterProducts(list: Product[], opts: { category?: string | unde
   else if (opts.sort === "price-desc") out = [...out].sort((a, b) => b.price - a.price);
   else if (opts.sort === "newest") out = [...out].sort((a, b) => b.added - a.added);
   return out;
+}
+
+const descriptions: Record<Category, string> = {
+  Essentials: "Cut from dense, garment-dyed organic cotton that softens with every wash. A relaxed shoulder and clean finish make it the piece you reach for first.",
+  Outerwear: "Woven from Italian wool with a soft brushed hand. Built as a layer for cold mornings, with a structured collar and tonal horn buttons.",
+  Performance: "Engineered in a four-way stretch knit that moves with you, from training to travel. Quick-drying, breathable and quietly technical.",
+};
+export const COLOR_SWATCH: Record<string, string> = {
+  Onyx: "oklch(0.18 0.004 60)", Bone: "oklch(0.93 0.015 85)", Oatmeal: "oklch(0.86 0.025 80)",
+  Charcoal: "oklch(0.35 0.005 60)", Camel: "oklch(0.68 0.08 65)", Stone: "oklch(0.78 0.015 80)",
+};
+export const COLORS = Object.keys(COLOR_SWATCH);
+export function getProduct(id: string) { return products.find((p) => p.id === id); }
+export function productDescription(p: Product) { return p.description ?? descriptions[p.category]; }
+export function productDetails(p: Product) {
+  return p.category === "Outerwear"
+    ? ["80% wool, 20% recycled polyamide", "Made in Biella, Italy", "Relaxed fit — size down for a closer cut", "Dry clean only"]
+    : p.category === "Performance"
+    ? ["88% recycled polyester, 12% elastane", "Made in Porto, Portugal", "Tapered fit with elastic cuff", "Machine wash cold"]
+    : ["100% organic cotton, 280 gsm", "Made in Guimarães, Portugal", "Relaxed fit — true to size", "Machine wash cold, dry flat"];
+}
+export function relatedProducts(p: Product, n = 4) {
+  return [...products.filter((x) => x.id !== p.id && x.category === p.category), ...products.filter((x) => x.category !== p.category)].slice(0, n);
 }

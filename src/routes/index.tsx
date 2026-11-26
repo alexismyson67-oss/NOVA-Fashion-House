@@ -4,11 +4,8 @@ import hero from "@/assets/hero.jpg";
 import colEss from "@/assets/col-essentials.jpg";
 import colOut from "@/assets/col-outerwear.jpg";
 import colAct from "@/assets/col-active.jpg";
-import pTee from "@/assets/p-tee.jpg";
-import pCrew from "@/assets/p-crew.jpg";
-import pOver from "@/assets/p-overshirt.jpg";
-import pJog from "@/assets/p-jogger.jpg";
 import story from "@/assets/story.jpg";
+import { products as allProducts } from "@/lib/products";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -30,12 +27,7 @@ const collections = [
   { name: "Performance", count: "18 pieces", img: colAct },
 ];
 
-const products = [
-  { name: "Heavyweight Tee", color: "Onyx", price: 48, img: pTee, tag: "Bestseller" },
-  { name: "Loopback Crewneck", color: "Oatmeal", price: 110, img: pCrew, tag: "New" },
-  { name: "Wool Overshirt", color: "Charcoal", price: 220, img: pOver },
-  { name: "Tapered Jogger", color: "Onyx", price: 95, img: pJog, tag: "Bestseller" },
-];
+const products = allProducts.slice(0, 4);
 
 const nav = ["New In", "Men", "Women", "Collections", "Journal"];
 
@@ -131,7 +123,7 @@ function Index() {
           </div>
           <div className="grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 md:gap-x-6">
             {products.map((p) => (
-              <a key={p.name} href="#" className="group">
+              <Link key={p.id} to="/products/$id" params={{ id: p.id }} className="group">
                 <div className="relative overflow-hidden bg-stone">
                   <img src={p.img} alt={`${p.name} in ${p.color}`} width={800} height={1008} loading="lazy" className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
                   {p.tag && <span className="absolute left-3 top-3 bg-background px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.2em]">{p.tag}</span>}
@@ -144,7 +136,7 @@ function Index() {
                   </div>
                   <p>${p.price}</p>
                 </div>
-              </a>
+              </Link>
             ))}
           </div>
         </div>
