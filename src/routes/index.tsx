@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import hero from "@/assets/hero.jpg";
 import colEss from "@/assets/col-essentials.jpg";
@@ -90,7 +90,7 @@ function Index() {
           <h1 className="mt-5 max-w-2xl text-5xl leading-[1.02] animate-rise [animation-delay:150ms] md:text-8xl">Quiet<br />by design.</h1>
           <p className="mt-6 max-w-md text-base text-ink-foreground/80 animate-rise [animation-delay:300ms]">Considered silhouettes in heavyweight wool and organic cotton. Made to be worn for years, not seasons.</p>
           <div className="mt-10 flex gap-4 animate-rise [animation-delay:450ms]">
-            <a href="#best" className="group inline-flex items-center gap-3 bg-ink-foreground px-8 py-4 eyebrow text-ink transition-all hover:gap-5">Shop Now <span>→</span></a>
+            <Link to="/shop" className="group inline-flex items-center gap-3 bg-ink-foreground px-8 py-4 eyebrow text-ink transition-all hover:gap-5">Shop Now <span>→</span></Link>
             <a href="#collections" className="hidden items-center border border-ink-foreground/60 px-8 py-4 eyebrow transition-colors hover:bg-ink-foreground hover:text-ink sm:inline-flex">Explore</a>
           </div>
         </div>
@@ -103,11 +103,11 @@ function Index() {
             <p className="eyebrow text-muted-foreground">Featured</p>
             <h2 className="mt-3 text-4xl md:text-5xl">Collections</h2>
           </div>
-          <a href="#" className="hidden text-sm underline-offset-4 hover:underline md:block">View all</a>
+          <Link to="/shop" className="hidden text-sm underline-offset-4 hover:underline md:block">View all</Link>
         </div>
         <div className="grid gap-4 md:grid-cols-3 md:gap-6">
           {collections.map((c) => (
-            <a key={c.name} href="#" className="group relative block overflow-hidden bg-stone">
+            <Link key={c.name} to="/shop" search={{ category: c.name }} className="group relative block overflow-hidden bg-stone">
               <img src={c.img} alt={`${c.name} collection`} width={800} height={1072} loading="lazy" className="aspect-[3/4] w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105" />
               <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between p-6 text-ink-foreground">
@@ -117,7 +117,7 @@ function Index() {
                 </div>
                 <span className="eyebrow translate-x-2 opacity-0 transition-all duration-500 group-hover:translate-x-0 group-hover:opacity-100">Shop →</span>
               </div>
-            </a>
+            </Link>
           ))}
         </div>
       </section>
