@@ -6,9 +6,9 @@ type Search = { category?: string | undefined; sort?: string | undefined; size?:
 export const Route = createFileRoute("/shop")({
   validateSearch: (s: Record<string, unknown>): Search => {
     const out: Search = {};
-    if (typeof s.category === "string") out.category = s.category;
-    if (typeof s.sort === "string") out.sort = s.sort;
-    if (typeof s.size === "string") out.size = s.size;
+    if (typeof s["category"] === "string") out.category = s["category"];
+    if (typeof s["sort"] === "string") out.sort = s["sort"];
+    if (typeof s["size"] === "string") out.size = s["size"];
     return out;
   },
   head: () => ({
