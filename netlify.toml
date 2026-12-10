@@ -1,0 +1,7 @@
+# On Netlify, Nitro auto-detects the platform and uses its `netlify` preset:
+# static assets are written to `dist/` and the server-rendering function to
+# `.netlify/functions-internal/server`. There is no `dist/client` folder here
+# (that layout is only produced for Cloudflare builds), so publish `dist`.
+[build]
+  command = "bun run build"
+  publish = "dist"
