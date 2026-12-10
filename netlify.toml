@@ -1,0 +1,6 @@
+# On Netlify, Nitro auto-detects the platform and uses its `netlify` preset:
+# static assets are written to `dist/` and the SSR function to
+# `.netlify/functions-internal/server`. There is no `dist/client` folder here.
+[build]
+  command = "bun run build"
+  publish = "dist"
